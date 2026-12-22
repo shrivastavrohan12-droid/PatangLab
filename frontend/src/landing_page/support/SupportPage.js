@@ -3,10 +3,10 @@ import React from "react";
 import Hero from "./Hero";
 import CreateTicket from "./CreateTicket";
 
-import Navbar from "../Navbar";
-import Footer from "../Footer";
+// Support page – renders the hero section and the ticket‑creation form.
+// Navbar and Footer are already rendered globally in src/index.js, so they are not needed here.
 
-function PricingPage() {
+function SupportPage() {
   return (
     <>
       <Hero />
@@ -15,4 +15,4 @@ function PricingPage() {
   );
 }
 
-export default PricingPage;
+export default SupportPage;

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import axios, { all } from "axios";
+import api from "../api";
 import { VerticalGraph } from "./VerticalGraph";
 
 // import { holdings } from "../data/data";
@@ -8,7 +8,7 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
+    api.get("/allHoldings").then((res) => {
       // console.log(res.data);
       setAllHoldings(res.data);
     });
@@ -17,6 +17,9 @@ const Holdings = () => {
   // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
   const labels = allHoldings.map((subArray) => subArray["name"]);
 
+  const investment = allHoldings.reduce((sum, stock) => sum + stock.avg * stock.qty, 0);
+  const currentValue = allHoldings.reduce((sum, stock) => sum + stock.price * stock.qty, 0);
+  const pnl = currentValue - investment;
   const data = {
     labels,
     datasets: [
@@ -49,7 +52,7 @@ const Holdings = () => {
       <h3 className="title">Holdings ({allHoldings.length})</h3>
 
       <div className="order-table">
-        <table>
+        <table><thead>
           <tr>
             <th>Instrument</th>
             <th>Qty.</th>
@@ -59,13 +62,13 @@ const Holdings = () => {
             <th>P&L</th>
             <th>Net chg.</th>
             <th>Day chg.</th>
-          </tr>
+          </tr></thead><tbody>
 
           {allHoldings.map((stock, index) => {
             const curValue = stock.price * stock.qty;
             const isProfit = curValue - stock.avg * stock.qty >= 0.0;
             const profClass = isProfit ? "profit" : "loss";
-            const dayClass = stock.isLoss ? "loss" : "profit";
+            const dayClass = stock.day?.startsWith("-") ? "loss" : "profit";
 
             return (
               <tr key={index}>
@@ -81,25 +84,25 @@ const Holdings = () => {
                 <td className={dayClass}>{stock.day}</td>
               </tr>
             );
-          })}
+          })}</tbody>
         </table>
       </div>
 
       <div className="row">
         <div className="col">
           <h5>
-            29,875.<span>55</span>{" "}
+            ₹{investment.toLocaleString(undefined, { maximumFractionDigits: 2 })}
           </h5>
           <p>Total investment</p>
         </div>
         <div className="col">
           <h5>
-            31,428.<span>95</span>{" "}
+            ₹{currentValue.toLocaleString(undefined, { maximumFractionDigits: 2 })}
           </h5>
           <p>Current value</p>
         </div>
         <div className="col">
-          <h5>1,553.40 (+5.20%)</h5>
+          <h5 className={pnl >= 0 ? "profit" : "loss"}>₹{pnl.toLocaleString(undefined, { maximumFractionDigits: 2 })} ({investment ? ((pnl / investment) * 100).toFixed(2) : "0.00"}%)</h5>
           <p>P&L</p>
         </div>
       </div>

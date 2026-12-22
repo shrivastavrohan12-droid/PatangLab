@@ -1,217 +1,126 @@
 require("dotenv").config();
-
 const express = require("express");
 const mongoose = require("mongoose");
-const bodyParser = require("body-parser");
 const cors = require("cors");
-
 const { HoldingsModel } = require("./model/HoldingsModel");
-
-const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
+const { UserModel } = require("./model/UserModel");
+const { AccountModel } = require("./model/AccountModel");
+const { LedgerModel } = require("./model/LedgerModel");
+const { hashPassword, verifyPassword, signToken, requireAuth } = require("./auth");
 
-const PORT = process.env.PORT || 3002;
-const uri = process.env.MONGO_URL;
-
+const PORT = Number(process.env.PORT || 3003);
+const uri = process.env.MONGODB_URI || process.env.MONGO_URL;
+const origins = (process.env.CLIENT_ORIGINS || "http://localhost:3000,http://localhost:3001").split(",").map((value) => value.trim());
+const MARKET = {
+  INFY: { name: "Infosys", price: 1555.45, change: -1.6 }, TCS: { name: "Tata Consultancy Services", price: 3194.8, change: -0.25 },
+  RELIANCE: { name: "Reliance Industries", price: 2112.4, change: 1.44 }, ITC: { name: "ITC", price: 207.9, change: 0.8 },
+  HDFCBANK: { name: "HDFC Bank", price: 1522.35, change: 0.11 }, SBIN: { name: "State Bank of India", price: 430.2, change: -0.34 },
+  WIPRO: { name: "Wipro", price: 577.75, change: 0.32 }, "M&M": { name: "Mahindra & Mahindra", price: 779.8, change: -0.01 },
+  KPITTECH: { name: "KPIT Technologies", price: 266.45, change: 3.54 }, BHARTIARTL: { name: "Bharti Airtel", price: 541.15, change: 2.99 },
+};
 const app = express();
+app.use(cors({ origin: origins }));
+app.use(express.json());
+app.get("/health", (req, res) => res.json({ ok: mongoose.connection.readyState === 1 }));
 
-app.use(cors());
-app.use(bodyParser.json());
+const publicUser = (user) => ({ id: user._id, name: user.name, email: user.email });
+const quote = (symbol) => MARKET[String(symbol).trim().toUpperCase()];
+const serializedHolding = (holding) => {
+  const market = quote(holding.name) || { price: holding.price, change: Number(String(holding.day || "0").replace("%", "")) || 0 };
+  const price = market.price;
+  const pnl = (price - holding.avg) * holding.qty;
+  return { ...holding.toObject(), price, net: `${((price - holding.avg) / holding.avg * 100).toFixed(2)}%`, day: `${market.change.toFixed(2)}%`, isLoss: market.change < 0, pnl };
+};
+const portfolio = async (userId) => {
+  const [account, documents, orders] = await Promise.all([AccountModel.findOne({ userId }), HoldingsModel.find({ userId, qty: { $gt: 0 } }), OrdersModel.find({ userId }).sort({ createdAt: -1 }).limit(6)]);
+  const holdings = documents.map(serializedHolding);
+  const invested = holdings.reduce((total, item) => total + item.avg * item.qty, 0);
+  const currentValue = holdings.reduce((total, item) => total + item.price * item.qty, 0);
+  return { account, holdings, orders, invested, currentValue, unrealizedPnl: currentValue - invested };
+};
 
-// app.get("/addHoldings", async (req, res) => {
-//   let tempHoldings = [
-//     {
-//       name: "BHARTIARTL",
-//       qty: 2,
-//       avg: 538.05,
-//       price: 541.15,
-//       net: "+0.58%",
-//       day: "+2.99%",
-//     },
-//     {
-//       name: "HDFCBANK",
-//       qty: 2,
-//       avg: 1383.4,
-//       price: 1522.35,
-//       net: "+10.04%",
-//       day: "+0.11%",
-//     },
-//     {
-//       name: "HINDUNILVR",
-//       qty: 1,
-//       avg: 2335.85,
-//       price: 2417.4,
-//       net: "+3.49%",
-//       day: "+0.21%",
-//     },
-//     {
-//       name: "INFY",
-//       qty: 1,
-//       avg: 1350.5,
-//       price: 1555.45,
-//       net: "+15.18%",
-//       day: "-1.60%",
-//       isLoss: true,
-//     },
-//     {
-//       name: "ITC",
-//       qty: 5,
-//       avg: 202.0,
-//       price: 207.9,
-//       net: "+2.92%",
-//       day: "+0.80%",
-//     },
-//     {
-//       name: "KPITTECH",
-//       qty: 5,
-//       avg: 250.3,
-//       price: 266.45,
-//       net: "+6.45%",
-//       day: "+3.54%",
-//     },
-//     {
-//       name: "M&M",
-//       qty: 2,
-//       avg: 809.9,
-//       price: 779.8,
-//       net: "-3.72%",
-//       day: "-0.01%",
-//       isLoss: true,
-//     },
-//     {
-//       name: "RELIANCE",
-//       qty: 1,
-//       avg: 2193.7,
-//       price: 2112.4,
-//       net: "-3.71%",
-//       day: "+1.44%",
-//     },
-//     {
-//       name: "SBIN",
-//       qty: 4,
-//       avg: 324.35,
-//       price: 430.2,
-//       net: "+32.63%",
-//       day: "-0.34%",
-//       isLoss: true,
-//     },
-//     {
-//       name: "SGBMAY29",
-//       qty: 2,
-//       avg: 4727.0,
-//       price: 4719.0,
-//       net: "-0.17%",
-//       day: "+0.15%",
-//     },
-//     {
-//       name: "TATAPOWER",
-//       qty: 5,
-//       avg: 104.2,
-//       price: 124.15,
-//       net: "+19.15%",
-//       day: "-0.24%",
-//       isLoss: true,
-//     },
-//     {
-//       name: "TCS",
-//       qty: 1,
-//       avg: 3041.7,
-//       price: 3194.8,
-//       net: "+5.03%",
-//       day: "-0.25%",
-//       isLoss: true,
-//     },
-//     {
-//       name: "WIPRO",
-//       qty: 4,
-//       avg: 489.3,
-//       price: 577.75,
-//       net: "+18.08%",
-//       day: "+0.32%",
-//     },
-//   ];
-
-//   tempHoldings.forEach((item) => {
-//     let newHolding = new HoldingsModel({
-//       name: item.name,
-//       qty: item.qty,
-//       avg: item.avg,
-//       price: item.price,
-//       net: item.day,
-//       day: item.day,
-//     });
-
-//     newHolding.save();
-//   });
-//   res.send("Done!");
-// });
-
-// app.get("/addPositions", async (req, res) => {
-//   let tempPositions = [
-//     {
-//       product: "CNC",
-//       name: "EVEREADY",
-//       qty: 2,
-//       avg: 316.27,
-//       price: 312.35,
-//       net: "+0.58%",
-//       day: "-1.24%",
-//       isLoss: true,
-//     },
-//     {
-//       product: "CNC",
-//       name: "JUBLFOOD",
-//       qty: 1,
-//       avg: 3124.75,
-//       price: 3082.65,
-//       net: "+10.04%",
-//       day: "-1.35%",
-//       isLoss: true,
-//     },
-//   ];
-
-//   tempPositions.forEach((item) => {
-//     let newPosition = new PositionsModel({
-//       product: item.product,
-//       name: item.name,
-//       qty: item.qty,
-//       avg: item.avg,
-//       price: item.price,
-//       net: item.net,
-//       day: item.day,
-//       isLoss: item.isLoss,
-//     });
-
-//     newPosition.save();
-//   });
-//   res.send("Done!");
-// });
-
-app.get("/allHoldings", async (req, res) => {
-  let allHoldings = await HoldingsModel.find({});
-  res.json(allHoldings);
+app.post("/auth/signup", async (req, res) => {
+  const { name, email, password } = req.body;
+  if (!name?.trim() || !/^\S+@\S+\.\S+$/.test(email || "") || typeof password !== "string" || password.length < 8) return res.status(400).json({ error: "Enter a name, valid email, and password of at least 8 characters." });
+  const session = await mongoose.startSession();
+  try {
+    let user;
+    await session.withTransaction(async () => {
+      if (await UserModel.exists({ email: email.toLowerCase().trim() }).session(session)) throw new Error("EMAIL_EXISTS");
+      [user] = await UserModel.create([{ name: name.trim(), email: email.toLowerCase().trim(), passwordHash: await hashPassword(password) }], { session });
+      const [account] = await AccountModel.create([{ userId: user._id, startingBalance: 100000, availableBalance: 100000 }], { session });
+      await LedgerModel.create([{ userId: user._id, type: "OPENING_BALANCE", amount: 100000, balanceAfter: account.availableBalance }], { session });
+    });
+    res.status(201).json({ token: signToken({ sub: user._id.toString() }), user: publicUser(user) });
+  } catch (error) { res.status(error.message === "EMAIL_EXISTS" ? 409 : 500).json({ error: error.message === "EMAIL_EXISTS" ? "An account with this email already exists." : "Could not create account." }); }
+  finally { await session.endSession(); }
 });
 
-app.get("/allPositions", async (req, res) => {
-  let allPositions = await PositionsModel.find({});
-  res.json(allPositions);
+app.post("/auth/login", async (req, res) => {
+  const user = await UserModel.findOne({ email: String(req.body.email || "").toLowerCase().trim() });
+  if (!user || !(await verifyPassword(String(req.body.password || ""), user.passwordHash))) return res.status(401).json({ error: "Invalid email or password." });
+  res.json({ token: signToken({ sub: user._id.toString() }), user: publicUser(user) });
+});
+app.get("/auth/me", requireAuth, async (req, res) => { const user = await UserModel.findById(req.userId); if (!user) return res.status(401).json({ error: "Session expired." }); res.json({ user: publicUser(user) }); });
+
+app.get("/market/watch", requireAuth, (req, res) => res.json({ simulated: true, quotes: Object.entries(MARKET).map(([symbol, value]) => ({ symbol, ...value })) }));
+app.get("/market/search", requireAuth, (req, res) => { const query = String(req.query.q || "").toLowerCase(); res.json(Object.entries(MARKET).filter(([symbol, value]) => symbol.toLowerCase().includes(query) || value.name.toLowerCase().includes(query)).map(([symbol, value]) => ({ symbol, ...value }))); });
+
+app.get("/dashboard", requireAuth, async (req, res) => { try { res.json(await portfolio(req.userId)); } catch { res.status(500).json({ error: "Could not load dashboard." }); } });
+app.get("/allHoldings", requireAuth, async (req, res) => { try { const data = await portfolio(req.userId); res.json(data.holdings); } catch { res.status(500).json({ error: "Could not load holdings." }); } });
+app.get("/allOrders", requireAuth, async (req, res) => { const filter = { userId: req.userId }; if (["BUY", "SELL"].includes(req.query.mode)) filter.mode = req.query.mode; if (req.query.search) filter.name = new RegExp(`^${String(req.query.search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i"); res.json(await OrdersModel.find(filter).sort({ createdAt: -1 })); });
+app.get("/funds", requireAuth, async (req, res) => { const [data, ledger] = await Promise.all([portfolio(req.userId), LedgerModel.find({ userId: req.userId }).sort({ createdAt: -1 })]); res.json({ account: data.account, invested: data.invested, currentValue: data.currentValue, pnl: data.unrealizedPnl, ledger }); });
+app.get("/allPositions", requireAuth, async (req, res) => { const orders = await OrdersModel.find({ userId: req.userId, status: "EXECUTED" }); const grouped = Object.values(orders.reduce((map, order) => { const item = map[order.name] || { name: order.name, buyQty: 0, sellQty: 0, buyValue: 0, sellValue: 0 }; if (order.mode === "BUY") { item.buyQty += order.qty; item.buyValue += order.total; } else { item.sellQty += order.qty; item.sellValue += order.total; } map[order.name] = item; return map; }, {})).map((item) => { const current = quote(item.name)?.price || 0; const netQty = item.buyQty - item.sellQty; const average = item.buyQty ? item.buyValue / item.buyQty : 0; return { ...item, netQty, avg: average, price: current, realizedPnl: item.sellValue - average * item.sellQty, unrealizedPnl: (current - average) * netQty }; }); res.json(grouped); });
+
+app.post("/orders", requireAuth, async (req, res) => {
+  const symbol = String(req.body.symbol || "").trim().toUpperCase(); const quantity = Number(req.body.quantity); const mode = req.body.mode;
+  const market = quote(symbol);
+  if (!market || !Number.isInteger(quantity) || quantity < 1 || !["BUY", "SELL"].includes(mode)) return res.status(400).json({ error: "Choose an available stock, a whole-share quantity, and BUY or SELL." });
+  const session = await mongoose.startSession();
+  try {
+    let order;
+    await session.withTransaction(async () => {
+      const account = await AccountModel.findOne({ userId: req.userId }).session(session);
+      if (!account) throw new Error("ACCOUNT_NOT_FOUND");
+      const total = Number((market.price * quantity).toFixed(2));
+      let holding = await HoldingsModel.findOne({ userId: req.userId, name: symbol }).session(session);
+      if (mode === "BUY") {
+        if (account.availableBalance < total) throw new Error("INSUFFICIENT_FUNDS");
+        if (holding) { holding.avg = Number(((holding.avg * holding.qty + total) / (holding.qty + quantity)).toFixed(4)); holding.qty += quantity; holding.price = market.price; await holding.save({ session }); }
+        else [holding] = await HoldingsModel.create([{ userId: req.userId, name: symbol, qty: quantity, avg: market.price, price: market.price, net: "0.00%", day: `${market.change.toFixed(2)}%`, isLoss: market.change < 0 }], { session });
+        account.availableBalance -= total;
+      } else {
+        if (!holding || holding.qty < quantity) throw new Error("INSUFFICIENT_SHARES");
+        holding.qty -= quantity; holding.price = market.price; await holding.save({ session }); account.availableBalance += total;
+      }
+      [order] = await OrdersModel.create([{ userId: req.userId, name: symbol, qty: quantity, price: market.price, total, mode, status: "EXECUTED" }], { session });
+      await account.save({ session });
+      await LedgerModel.create([{ userId: req.userId, type: mode, amount: mode === "BUY" ? -total : total, balanceAfter: account.availableBalance, symbol, orderId: order._id }], { session });
+    });
+    res.status(201).json(order);
+  } catch (error) { const messages = { INSUFFICIENT_FUNDS: "Insufficient virtual balance.", INSUFFICIENT_SHARES: "You cannot sell more shares than you own.", ACCOUNT_NOT_FOUND: "Trading account not found." }; res.status(400).json({ error: messages[error.message] || "Could not execute order." }); }
+  finally { await session.endSession(); }
 });
 
-app.post("/newOrder", async (req, res) => {
-  let newOrder = new OrdersModel({
-    name: req.body.name,
-    qty: req.body.qty,
-    price: req.body.price,
-    mode: req.body.mode,
+app.use((error, req, res, next) => res.status(500).json({ error: "Unexpected server error." }));
+const startServer = (port, allowFallback = true) => {
+  const server = app.listen(port, async () => {
+    console.log(`Zerodha Backend running on port ${port}`);
+    try {
+      if (!uri) throw new Error("MONGODB_URI or MONGO_URL is not configured");
+      await mongoose.connect(uri);
+      console.log("Connected to MongoDB successfully!");
+    } catch (error) { console.error("Failed to connect to MongoDB:", error.message); }
   });
-
-  newOrder.save();
-
-  res.send("Order saved!");
-});
-
-app.listen(PORT, () => {
-  console.log("App started!");
-  mongoose.connect(uri);
-  console.log("DB started!");
-});
+  server.once("error", (error) => {
+    if (error.code === "EADDRINUSE" && allowFallback && port !== 3003) {
+      console.warn(`Port ${port} is already in use. Starting the local backend on port 3003 instead.`);
+      startServer(3003, false);
+      return;
+    }
+    console.error("Could not start backend:", error.message);
+    process.exit(1);
+  });
+};
+startServer(PORT);

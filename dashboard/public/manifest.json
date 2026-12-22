@@ -1,0 +1,8 @@
+{
+  "short_name": "Kite Paper",
+  "name": "Kite Paper Trading",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#387ed1",
+  "background_color": "#ffffff"
+}

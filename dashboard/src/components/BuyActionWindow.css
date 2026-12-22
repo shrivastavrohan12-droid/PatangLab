@@ -12,7 +12,6 @@
     border-radius: var(--radius);
     border: 1px solid rgb(238, 238, 238);
   }
-  
   .dragging {
     opacity: 0;
   }
@@ -180,6 +179,11 @@
   .btn-blue {
     background: #4184f3;
   }
+
+  .btn-red { background: #e85d42; border: 0; }
+  .buttons button { border: 0; cursor: pointer; font: inherit; }
+  .buttons button:disabled { cursor: wait; opacity: .65; }
+  .order-error { color: #c23b22; font-size: .85rem; margin: 0 26px; }
   
   /* sudo selectors */
   .tab button::after {
@@ -218,4 +222,3 @@
     background: #9b9b9b;
     color: #fff;
   }
-  

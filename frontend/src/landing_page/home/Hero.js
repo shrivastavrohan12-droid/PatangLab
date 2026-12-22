@@ -1,27 +1,17 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function Hero() {
   return (
-    <div className="container p-5 mb-5">
-      <div className="row text-center">
-        <img
-          src="media/images/homeHero.png"
-          alt="Hero Image"
-          className="mb-5"
-        />
-        <h1 className="mt-5">Invest in everything</h1>
-        <p>
+    <section className="container hero-section text-center">
+      <div className="hero-art" aria-hidden="true"><span>↗</span><div className="hero-chart"><i /><i /><i /><i /><i /></div></div>
+      <h1>Invest in everything</h1>
+        <p className="lead">
           Online platform to invest in stocks, derivatives, mutual funds, and
           more
         </p>
-        <button
-          className="p-2 btn btn-primary fs-5 mb-5"
-          style={{ width: "20%", margin: "0 auto" }}
-        >
-          Signup Now
-        </button>
-      </div>
-    </div>
+      <Link className="btn btn-primary px-4 py-2" to="/signup">Open an account</Link>
+    </section>
   );
 }
 
