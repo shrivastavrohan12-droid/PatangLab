@@ -1,112 +1,139 @@
-import React, { useState, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import api from "../api";
+import GeneralContext from "./GeneralContext";
 import { VerticalGraph } from "./VerticalGraph";
 
-// import { holdings } from "../data/data";
+const money = (value) =>
+  `₹${Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 
 const Holdings = () => {
+  const { portfolioVersion } = useContext(GeneralContext);
   const [allHoldings, setAllHoldings] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    api.get("/allHoldings").then((res) => {
-      // console.log(res.data);
-      setAllHoldings(res.data);
-    });
-  }, []);
+    let active = true;
+    setError("");
+    api
+      .get("/allHoldings")
+      .then((res) => {
+        if (active) setAllHoldings(res.data || []);
+      })
+      .catch(() => {
+        if (active) setError("Holdings are unavailable.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [portfolioVersion]);
 
-  // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
-  const labels = allHoldings.map((subArray) => subArray["name"]);
+  if (loading) return <p className="status-message">Loading holdings…</p>;
+  if (error) {
+    return (
+      <p className="status-message" role="alert">
+        {error}
+      </p>
+    );
+  }
 
-  const investment = allHoldings.reduce((sum, stock) => sum + stock.avg * stock.qty, 0);
-  const currentValue = allHoldings.reduce((sum, stock) => sum + stock.price * stock.qty, 0);
+  const investment = allHoldings.reduce(
+    (sum, stock) => sum + stock.avg * stock.qty,
+    0
+  );
+  const currentValue = allHoldings.reduce(
+    (sum, stock) => sum + stock.price * stock.qty,
+    0
+  );
   const pnl = currentValue - investment;
+
   const data = {
-    labels,
+    labels: allHoldings.map((stock) => stock.name),
     datasets: [
       {
-        label: "Stock Price",
+        label: "Stock Price (₹)",
         data: allHoldings.map((stock) => stock.price),
-        backgroundColor: "rgba(255, 99, 132, 0.5)",
+        backgroundColor: "rgba(56, 126, 209, 0.7)",
       },
     ],
   };
-
-  // export const data = {
-  //   labels,
-  //   datasets: [
-  // {
-  //   label: 'Dataset 1',
-  //   data: labels.map(() => faker.datatype.number({ min: 0, max: 1000 })),
-  //   backgroundColor: 'rgba(255, 99, 132, 0.5)',
-  // },
-  //     {
-  //       label: 'Dataset 2',
-  //       data: labels.map(() => faker.datatype.number({ min: 0, max: 1000 })),
-  //       backgroundColor: 'rgba(53, 162, 235, 0.5)',
-  //     },
-  //   ],
-  // };
 
   return (
     <>
       <h3 className="title">Holdings ({allHoldings.length})</h3>
 
-      <div className="order-table">
-        <table><thead>
-          <tr>
-            <th>Instrument</th>
-            <th>Qty.</th>
-            <th>Avg. cost</th>
-            <th>LTP</th>
-            <th>Cur. val</th>
-            <th>P&L</th>
-            <th>Net chg.</th>
-            <th>Day chg.</th>
-          </tr></thead><tbody>
+      {allHoldings.length ? (
+        <>
+          <div className="order-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Instrument</th>
+                  <th>Qty.</th>
+                  <th>Avg. cost</th>
+                  <th>LTP</th>
+                  <th>Cur. val</th>
+                  <th>P&amp;L</th>
+                  <th>Net chg.</th>
+                  <th>Day chg.</th>
+                </tr>
+              </thead>
+              <tbody>
+                {allHoldings.map((stock) => {
+                  const curValue = stock.price * stock.qty;
+                  const rowPnl = curValue - stock.avg * stock.qty;
+                  const profClass = rowPnl >= 0 ? "profit" : "loss";
+                  const dayClass = String(stock.day || "").startsWith("-")
+                    ? "loss"
+                    : "profit";
 
-          {allHoldings.map((stock, index) => {
-            const curValue = stock.price * stock.qty;
-            const isProfit = curValue - stock.avg * stock.qty >= 0.0;
-            const profClass = isProfit ? "profit" : "loss";
-            const dayClass = stock.day?.startsWith("-") ? "loss" : "profit";
+                  return (
+                    <tr key={stock._id || stock.name}>
+                      <td>{stock.name}</td>
+                      <td>{stock.qty}</td>
+                      <td>₹{stock.avg.toFixed(2)}</td>
+                      <td>₹{stock.price.toFixed(2)}</td>
+                      <td>₹{curValue.toFixed(2)}</td>
+                      <td className={profClass}>₹{rowPnl.toFixed(2)}</td>
+                      <td className={profClass}>{stock.net}</td>
+                      <td className={dayClass}>{stock.day}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
 
-            return (
-              <tr key={index}>
-                <td>{stock.name}</td>
-                <td>{stock.qty}</td>
-                <td>{stock.avg.toFixed(2)}</td>
-                <td>{stock.price.toFixed(2)}</td>
-                <td>{curValue.toFixed(2)}</td>
-                <td className={profClass}>
-                  {(curValue - stock.avg * stock.qty).toFixed(2)}
-                </td>
-                <td className={profClass}>{stock.net}</td>
-                <td className={dayClass}>{stock.day}</td>
-              </tr>
-            );
-          })}</tbody>
-        </table>
-      </div>
+          <div className="holdings-summary row">
+            <div className="col">
+              <h5>{money(investment)}</h5>
+              <p>Total investment</p>
+            </div>
+            <div className="col">
+              <h5>{money(currentValue)}</h5>
+              <p>Current value</p>
+            </div>
+            <div className="col">
+              <h5 className={pnl >= 0 ? "profit" : "loss"}>
+                {money(pnl)} ({investment ? ((pnl / investment) * 100).toFixed(2) : "0.00"}%)
+              </h5>
+              <p>P&amp;L</p>
+            </div>
+          </div>
 
-      <div className="row">
-        <div className="col">
-          <h5>
-            ₹{investment.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-          </h5>
-          <p>Total investment</p>
+          <div className="chart-section">
+            <VerticalGraph data={data} />
+          </div>
+        </>
+      ) : (
+        <div className="portfolio-empty">
+          <h2>No holdings yet.</h2>
+          <p>Buy a stock from Market watch to start building your portfolio.</p>
         </div>
-        <div className="col">
-          <h5>
-            ₹{currentValue.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-          </h5>
-          <p>Current value</p>
-        </div>
-        <div className="col">
-          <h5 className={pnl >= 0 ? "profit" : "loss"}>₹{pnl.toLocaleString(undefined, { maximumFractionDigits: 2 })} ({investment ? ((pnl / investment) * 100).toFixed(2) : "0.00"}%)</h5>
-          <p>P&L</p>
-        </div>
-      </div>
-      <VerticalGraph data={data} />
+      )}
     </>
   );
 };

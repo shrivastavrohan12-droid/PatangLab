@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" role="img" aria-label="KitePaper">
+  <polygon points="18,4 34,20 18,38 2,20" fill="#387ed1" />
+  <polygon points="18,4 34,20 18,22" fill="#f27a3e" />
+  <text x="46" y="30" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#387ed1">Kite<tspan fill="#f27a3e">Paper</tspan></text>
+</svg>

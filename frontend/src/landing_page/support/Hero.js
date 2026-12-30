@@ -1,34 +1,44 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { SIGNUP_URL } from "../../config";
 
-function Hero() {
+function Hero({ searchQuery, onSearchChange }) {
   return (
     <section className="container-fluid" id="supportHero">
-      <div className="p-5 " id="supportWrapper">
-        <h4>Support Portal</h4>
-        <a href="">Track Tickets</a>
-      </div>
-      <div className="row p-5 m-3">
-        <div className="col-6 p-3">
-          <h1 className="fs-3">
-            Search for an answer or browse help topics to create a ticket
-          </h1>
-          <input placeholder="Eg. how do I activate F&O" />
-          <br />
-          <a href="">Track account opening</a>
-          <a href="">Track segment activation</a>
-          <a href="">Intraday margins</a>
-          <a href="">Kite user manual</a>
+      <div className="container">
+        <div id="supportWrapper">
+          <h4 className="mb-0">KitePaper Support Portal</h4>
+          <a href="#topics">Browse topics</a>
         </div>
-        <div className="col-6 p-3">
-          <h1 className="fs-3">Featured</h1>
-          <ol>
-            <li>
-              <a href="">Current Takeovers and Delisting - January 2024</a>
-            </li>
-            <li>
-              <a href="">Latest Intraday leverages - MIS & CO</a>
-            </li>
-          </ol>
+        <div className="row g-4 align-items-start">
+          <div className="col-12 col-md-7">
+            <h1 className="fs-3 fw-normal">
+              Search for an answer or browse help topics below
+            </h1>
+            <input
+              type="search"
+              aria-label="Search help topics"
+              placeholder="Eg. how do I buy a stock or view orders?"
+              value={searchQuery}
+              onChange={(event) => onSearchChange(event.target.value)}
+            />
+            <div className="support-quick-links">
+              <a href={SIGNUP_URL}>Create account</a>
+              <Link to="/pricing">Pricing &amp; charges</Link>
+              <Link to="/product">Platform overview</Link>
+            </div>
+          </div>
+          <div className="col-12 col-md-5">
+            <h2 className="fs-4 fw-normal mb-3">Featured</h2>
+            <ol className="ps-3 mb-0" style={{ lineHeight: "2" }}>
+              <li>
+                <a href="#topics">Paper-trading starting balance (₹1,00,000)</a>
+              </li>
+              <li>
+                <a href="#topics">Placing simulated BUY and SELL orders</a>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>

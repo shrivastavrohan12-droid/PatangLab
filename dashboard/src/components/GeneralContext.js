@@ -1,35 +1,45 @@
-import React, { useState } from "react";
-
+import React, { useState, useCallback } from "react";
 import BuyActionWindow from "./BuyActionWindow";
 
 const GeneralContext = React.createContext({
-  openBuyWindow: (uid) => {},
+  openBuyWindow: () => {},
   closeBuyWindow: () => {},
+  portfolioVersion: 0,
+  refreshPortfolio: () => {},
 });
 
-export const GeneralContextProvider = (props) => {
+export const GeneralContextProvider = ({ children }) => {
   const [isBuyWindowOpen, setIsBuyWindowOpen] = useState(false);
   const [selectedStock, setSelectedStock] = useState(null);
+  const [portfolioVersion, setPortfolioVersion] = useState(0);
 
-  const handleOpenBuyWindow = (stock) => {
-    setIsBuyWindowOpen(true);
+  const handleOpenBuyWindow = useCallback((stock) => {
     setSelectedStock(stock);
-  };
+    setIsBuyWindowOpen(true);
+  }, []);
 
-  const handleCloseBuyWindow = () => {
+  const handleCloseBuyWindow = useCallback(() => {
     setIsBuyWindowOpen(false);
     setSelectedStock(null);
-  };
+  }, []);
+
+  const refreshPortfolio = useCallback(() => {
+    setPortfolioVersion((version) => version + 1);
+  }, []);
 
   return (
     <GeneralContext.Provider
       value={{
         openBuyWindow: handleOpenBuyWindow,
         closeBuyWindow: handleCloseBuyWindow,
+        portfolioVersion,
+        refreshPortfolio,
       }}
     >
-      {props.children}
-      {isBuyWindowOpen && <BuyActionWindow stock={selectedStock} />}
+      {children}
+      {isBuyWindowOpen && selectedStock && (
+        <BuyActionWindow stock={selectedStock} />
+      )}
     </GeneralContext.Provider>
   );
 };

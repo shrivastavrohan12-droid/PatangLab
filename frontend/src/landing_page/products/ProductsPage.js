@@ -1,63 +1,48 @@
 import React from "react";
-
 import Hero from "./Hero";
 import LeftSection from "./LeftSection";
 import RightSection from "./RightSection";
 import Universe from "./Universe";
+import { LOGIN_URL } from "../../config";
 
-import Navbar from "../Navbar";
-import Footer from "../Footer";
-
-function PricingPage() {
+function ProductsPage() {
   return (
     <>
       <Hero />
       <LeftSection
         imageURL="/media/images/illustration.svg"
-        productName="Kite"
-        productDesription="Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices."
-        tryDemo=""
-        learnMore=""
-        googlePlay=""
-        appStore=""
+        productName="KitePaper"
+        productDescription="Our flagship paper-trading platform with market watch quotes, order execution, holdings analytics, and an intuitive UI."
+        tryDemo={LOGIN_URL}
+        learnMore="/support"
       />
       <RightSection
         imageURL="/media/images/illustration.svg"
         productName="Console"
-        productDesription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations."
-        learnMore=""
+        productDescription="The central dashboard for your KitePaper account. Gain insights into your trades and investments with in-depth reports and visualisations."
+        learnMore="/pricing"
       />
       <LeftSection
         imageURL="/media/images/illustration.svg"
         productName="Coin"
-        productDesription="Buy direct mutual funds online, commission-free, delivered directly to your Demat account. Enjoy the investment experience on your Android and iOS devices."
-        tryDemo=""
-        learnMore=""
-        googlePlay=""
-        appStore=""
+        productDescription="Explore direct mutual funds and long-term portfolio allocation with zero hidden platform commissions."
+        learnMore="/pricing"
       />
       <RightSection
         imageURL="/media/images/illustration.svg"
-        productName="Kite Connect API"
-        productDesription="Build powerful trading platforms and experiences with our super simple HTTP/JSON APIs. If you are a startup, build your investment app and showcase it to our clientbase."
-        learnMore=""
+        productName="KitePaper Connect API"
+        productDescription="Build powerful trading experiences with clean HTTP/JSON APIs for portfolio tracking and simulated order workflows."
+        learnMore="/support"
       />
       <LeftSection
         imageURL="/media/images/illustration.svg"
         productName="Varsity mobile"
-        productDesription="An easy to grasp, collection of stock market lessons with in-depth coverage and illustrations. Content is broken down into bite-size cards to help you learn on the go."
-        tryDemo=""
-        learnMore=""
-        googlePlay=""
-        appStore=""
+        productDescription="An easy to grasp collection of stock market lessons with in-depth coverage and illustrations broken down into bite-size cards."
+        learnMore="/support"
       />
-      <p className="text-center mt-5 mb-5">
-        Want to know more about our technology stack? Check out the Zerodha.tech
-        blog.
-      </p>
       <Universe />
     </>
   );
 }
 
-export default PricingPage;
+export default ProductsPage;

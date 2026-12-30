@@ -3,18 +3,16 @@ import React from "react";
 function Brokerage() {
   return (
     <div className="container">
-      <div className="row p-5 mt-5 text-center border-top">
-        <div className="col-8 p-4">
-          <a href="" style={{ textDecoration: "none" }}>
-            <h3 className="fs-5">Brokerage calculator</h3>
-          </a>
+      <div className="row py-5 mt-3 border-top g-4">
+        <div className="col-12 col-md-8 px-3 px-md-4">
+          <h3 className="fs-5 text-primary mb-3">Brokerage details</h3>
           <ul
-            style={{ textAlign: "left", lineHeight: "2.5", fontSize: "12px" }}
-            className="text-mut"
+            style={{ lineHeight: "2.1", fontSize: "0.9rem" }}
+            className="text-muted mb-0"
           >
             <li>
-              Call & Trade and RMS auto-squareoff:Additional charges of ₹50 +
-              GST per order.
+              Call &amp; Trade and RMS auto-squareoff: additional charges of ₹50
+              + GST per order.
             </li>
             <li>Digital contract notes will be sent via e-mail.</li>
             <li>
@@ -35,10 +33,12 @@ function Brokerage() {
             </li>
           </ul>
         </div>
-        <div className="col-4 p-4">
-          <a href="" style={{ textDecoration: "none" }}>
-            <h3 className="fs-5">List of charges</h3>
-          </a>
+        <div className="col-12 col-md-4 px-3 px-md-4">
+          <h3 className="fs-5 text-primary mb-3">Paper trading note</h3>
+          <p className="text-muted small mb-0">
+            In this local paper-trading dashboard, all orders execute at
+            simulated prices with zero brokerage fees.
+          </p>
         </div>
       </div>
     </div>

@@ -1,30 +1,84 @@
-import React, { useContext, useState } from "react";
-
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import AuthContext from "./AuthContext";
+
+const links = [
+  ["/", "Dashboard"],
+  ["/orders", "Orders"],
+  ["/holdings", "Holdings"],
+  ["/positions", "Positions"],
+  ["/funds", "Funds"],
+  ["/apps", "Apps"],
+];
 
 const Menu = ({ user }) => {
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const { logout } = useContext(AuthContext);
+  const profileRef = useRef(null);
 
-  const handleProfileClick = (index) => {
-    setIsProfileDropdownOpen(!isProfileDropdownOpen);
-  };
+  useEffect(() => {
+    const handleOutside = (event) => {
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setIsProfileDropdownOpen(false);
+      }
+    };
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setIsProfileDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
-  const links = [["/", "Dashboard"], ["/orders", "Orders"], ["/holdings", "Holdings"], ["/positions", "Positions"], ["/funds", "Funds"], ["/apps", "Apps"]];
+  const initials = (user?.name || "U").trim().slice(0, 2).toUpperCase();
 
   return (
     <div className="menu-container">
-      <img src="/logo.png" style={{ width: "50px" }} alt="Zerodha" />
-      <div className="menus">
-        <ul>{links.map(([to, label]) => <li key={to}><NavLink style={{ textDecoration: "none" }} to={to} end={to === "/"}><p className={({ isActive }) => isActive ? "menu selected" : "menu"}>{label}</p></NavLink></li>)}</ul>
-        <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">{user?.name?.slice(0, 2).toUpperCase()}</div>
-          <p className="username">{user?.name}</p>
+      <NavLink to="/" className="brand-link" aria-label="KitePaper home">
+        <img src="/logo.svg" className="brand-logo" alt="KitePaper" />
+      </NavLink>
+      <nav className="menus" aria-label="Dashboard navigation">
+        <ul>
+          {links.map(([to, label]) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={to === "/"}
+                className={({ isActive }) => (isActive ? "menu selected" : "menu")}
+              >
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <hr className="menu-divider" />
+        <div className="profile-wrapper" ref={profileRef}>
+          <button
+            type="button"
+            className="profile"
+            aria-expanded={isProfileDropdownOpen}
+            aria-label="Account menu"
+            onClick={() => setIsProfileDropdownOpen((open) => !open)}
+          >
+            <span className="avatar">{initials}</span>
+            <span className="username">{user?.name || "Account"}</span>
+          </button>
+          {isProfileDropdownOpen && (
+            <div className="profile-dropdown">
+              <div className="profile-meta">
+                <strong>{user?.name}</strong>
+                <small>{user?.email}</small>
+              </div>
+              <button className="logout" type="button" onClick={logout}>
+                Log out
+              </button>
+            </div>
+          )}
         </div>
-        {isProfileDropdownOpen && <button className="logout" type="button" onClick={logout}>Log out</button>}
-      </div>
+      </nav>
     </div>
   );
 };

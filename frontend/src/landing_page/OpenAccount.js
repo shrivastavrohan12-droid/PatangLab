@@ -1,16 +1,20 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { SIGNUP_URL } from "../config";
 
 function OpenAccount() {
   return (
-    <div className="container p-5 mb-5">
-      <div className="row text-center">
-        <h1 className="mt-5">Open a Zerodha account</h1>
-        <p>
-          Modern platforms and apps, ₹0 investments, and flat ₹20 intraday and
-          F&O trades.
-        </p>
-        <Link className="p-2 btn btn-primary fs-5 mb-5 mx-auto" style={{ width: "fit-content" }} to="/signup">Sign up now</Link>
+    <div className="container py-5 px-3 px-md-5 mb-4">
+      <div className="row text-center justify-content-center">
+        <div className="col-12 col-md-8">
+          <h2 className="mt-2 fs-1">Open a KitePaper account</h2>
+          <p className="text-muted mt-3">
+            Modern platforms and apps, ₹0 investments, and flat ₹20 intraday
+            and F&amp;O trades.
+          </p>
+          <a className="btn btn-primary fs-5 px-4 py-2 mt-2" href={SIGNUP_URL}>
+            Sign up now
+          </a>
+        </div>
       </div>
     </div>
   );

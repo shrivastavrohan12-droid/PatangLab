@@ -1,43 +1,47 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { LOGIN_URL } from "../../config";
 
 function Stats() {
   return (
-    <div className="container p-3">
-      <div className="row p-5">
-        <div className="col-6 p-5">
-          <h1 className="fs-2 mb-5">Trust with confidence</h1>
-          <h2 className="fs-4">Customer-first always</h2>
+    <div className="container py-5">
+      <div className="row align-items-center g-5">
+        <div className="col-12 col-lg-6">
+          <h2 className="fs-2 mb-4">Trust with confidence</h2>
+          <h3 className="fs-5">Customer-first always</h3>
           <p className="text-muted">
-            That's why 1.3+ crore customers trust Zerodha with ₹3.5+ lakh crores
-            worth of equity investments.
+            KitePaper puts clarity first with a ₹1,00,000 virtual starting
+            balance and transparent portfolio tracking.
           </p>
-          <h2 className="fs-4">No spam or gimmicks</h2>
+          <h3 className="fs-5">No spam or gimmicks</h3>
           <p className="text-muted">
-            No gimmicks, spam, "gamification", or annoying push notifications.
-            High quality apps that you use at your pace, the way you like.
+            No gimmicks, spam, &ldquo;gamification&rdquo;, or annoying push
+            notifications. Clean tools that you use at your pace, the way you
+            like.
           </p>
-          <h2 className="fs-4">The Zerodha universe</h2>
+          <h3 className="fs-5">The KitePaper universe</h3>
           <p className="text-muted">
-            Not just an app, but a whole ecosystem. Our investments in 30+
-            fintech startups offer you tailored services specific to your needs.
+            Not just a trading screen, but a connected ecosystem covering market
+            watch, orders, holdings, positions, and virtual funds.
           </p>
-          <h2 className="fs-4">Do better with money</h2>
-          <p className="text-muted">
-            With initiatives like Nudge and Kill Switch, we don't just
-            facilitate transactions, but actively help you do better with your
-            money.
+          <h3 className="fs-5">Practice with confidence</h3>
+          <p className="text-muted mb-0">
+            Test buying, selling, and tracking unrealized P&amp;L safely with
+            simulated local prices before risking real capital.
           </p>
         </div>
-        <div className="col-6 p-5">
-          <img src="/media/images/illustration.svg" alt="Zerodha ecosystem" style={{ width: "90%" }} />
-          <div className="text-center">
-            <a href="" className="mx-5" style={{ textDecoration: "none" }}>
-              Explore our products{" "}
-              <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
-            </a>
-            <a href="" style={{ textDecoration: "none" }}>
-              Try Kite demo{" "}
-              <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+        <div className="col-12 col-lg-6 text-center">
+          <img
+            src="/media/images/illustration.svg"
+            alt="KitePaper ecosystem"
+            style={{ width: "90%" }}
+          />
+          <div className="d-flex flex-wrap justify-content-center gap-4 mt-4">
+            <Link to="/product" style={{ textDecoration: "none" }}>
+              Explore our products &rarr;
+            </Link>
+            <a href={LOGIN_URL} style={{ textDecoration: "none" }}>
+              Try KitePaper demo &rarr;
             </a>
           </div>
         </div>

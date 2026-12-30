@@ -1,39 +1,33 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function LeftSection({
   imageURL,
   productName,
-  productDesription,
+  productDescription,
   tryDemo,
   learnMore,
-  googlePlay,
-  appStore,
 }) {
   return (
-    <div className="container mt-5">
-      <div className="row">
-        <div className="col-6">
-          <img src={imageURL} />
+    <div className="container py-4 py-md-5">
+      <div className="row align-items-center g-4">
+        <div className="col-12 col-md-6 text-center">
+          <img src={imageURL} alt={productName} style={{ width: "90%" }} />
         </div>
-        <div className="col-6 p-5 mt-5">
-          <h1>{productName}</h1>
-          <p>{productDesription}</p>
-          <div>
-            <a href={tryDemo}>Try Demo</a>
-            <a href={learnMore} style={{ marginLeft: "50px" }}>
-              Learn More
-            </a>
-          </div>
-          <div className="mt-3">
-            <a href={googlePlay}>
-              <img src="media/images/googlePlayBadge.svg" />
-            </a>
-            <a href={appStore}>
-              <img
-                src="media/images/appstoreBadge.svg"
-                style={{ marginLeft: "50px" }}
-              />
-            </a>
+        <div className="col-12 col-md-6 px-3 px-md-5">
+          <h2 className="fs-2 mb-3">{productName}</h2>
+          <p className="text-muted">{productDescription}</p>
+          <div className="d-flex flex-wrap gap-4 mt-3">
+            {tryDemo && (
+              <a href={tryDemo} style={{ textDecoration: "none" }}>
+                Try Demo &rarr;
+              </a>
+            )}
+            {learnMore && (
+              <Link to={learnMore} style={{ textDecoration: "none" }}>
+                Learn More &rarr;
+              </Link>
+            )}
           </div>
         </div>
       </div>
