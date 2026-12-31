@@ -37,20 +37,29 @@ const Summary = () => {
       </p>
     );
   }
-  if (!data) return <p className="status-message">Loading portfolio…</p>;
+  if (!data) {
+    return (
+      <div className="loading-state">
+        <img src="/spool.svg" alt="" className="loading-spool" />
+        <p>Loading portfolio…</p>
+      </div>
+    );
+  }
 
   const chart = {
     labels: data.holdings.map((item) => item.name),
     datasets: [
       {
-        data: data.holdings.map((item) => Number((item.price * item.qty).toFixed(2))),
+        data: data.holdings.map((item) =>
+          Number((item.price * item.qty).toFixed(2))
+        ),
         backgroundColor: [
-          "#387ed1",
-          "#f5a623",
-          "#55a868",
-          "#c44e52",
-          "#8172b3",
+          "#2B2D6E",
+          "#D7265E",
+          "#F2A900",
+          "#0F8B8D",
           "#64b5cd",
+          "#8172b3",
           "#ff7f0e",
           "#2ca02c",
         ],
@@ -128,6 +137,7 @@ const Summary = () => {
         </div>
       ) : (
         <div className="portfolio-empty">
+          <img src="/empty-state.svg" alt="" className="empty-illustration" />
           <h2>Your portfolio is ready.</h2>
           <p>
             You have {money(data.account?.availableBalance)} in virtual funds.

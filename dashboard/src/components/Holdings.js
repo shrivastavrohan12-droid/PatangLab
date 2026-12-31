@@ -31,7 +31,14 @@ const Holdings = () => {
     };
   }, [portfolioVersion]);
 
-  if (loading) return <p className="status-message">Loading holdings…</p>;
+  if (loading) {
+    return (
+      <div className="loading-state">
+        <img src="/spool.svg" alt="" className="loading-spool" />
+        <p>Loading holdings…</p>
+      </div>
+    );
+  }
   if (error) {
     return (
       <p className="status-message" role="alert">
@@ -56,7 +63,7 @@ const Holdings = () => {
       {
         label: "Stock Price (₹)",
         data: allHoldings.map((stock) => stock.price),
-        backgroundColor: "rgba(56, 126, 209, 0.7)",
+        backgroundColor: "rgba(43, 45, 110, 0.78)",
       },
     ],
   };
@@ -118,7 +125,8 @@ const Holdings = () => {
             </div>
             <div className="col">
               <h5 className={pnl >= 0 ? "profit" : "loss"}>
-                {money(pnl)} ({investment ? ((pnl / investment) * 100).toFixed(2) : "0.00"}%)
+                {money(pnl)} (
+                {investment ? ((pnl / investment) * 100).toFixed(2) : "0.00"}%)
               </h5>
               <p>P&amp;L</p>
             </div>
@@ -130,6 +138,7 @@ const Holdings = () => {
         </>
       ) : (
         <div className="portfolio-empty">
+          <img src="/empty-state.svg" alt="" className="empty-illustration" />
           <h2>No holdings yet.</h2>
           <p>Buy a stock from Market watch to start building your portfolio.</p>
         </div>

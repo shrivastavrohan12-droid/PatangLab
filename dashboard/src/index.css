@@ -1,3 +1,12 @@
+:root {
+  --brand-primary: #2B2D6E;
+  --brand-primary-hover: #212358;
+  --brand-accent: #D7265E;
+  --brand-highlight: #F2A900;
+  --brand-success: #0F8B8D;
+  --brand-tint: #EAF4FF;
+}
+
 *,
 *::before,
 *::after {
@@ -15,40 +24,82 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Auth screen */
+/* Auth screen & loading states */
 .auth-shell,
 .loading-screen {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: #f5f8fc;
+  background: #EAF4FF;
   color: #24292f;
   padding: 16px;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  color: #4b5563;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.loading-state p {
+  margin: 0;
+}
+
+.loading-spool {
+  width: 56px;
+  height: 56px;
+  display: block;
+  animation: spoolSpin 2.4s linear infinite;
+}
+
+@keyframes spoolSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-illustration {
+  width: 140px;
+  height: auto;
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.empty-illustration-sm {
+  width: 96px;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
 }
 
 .auth-card {
   width: min(420px, 100%);
   background: #fff;
-  border: 1px solid #e5e9ef;
+  border: 1px solid #d5e5f7;
   border-radius: 12px;
   padding: 32px;
-  box-shadow: 0 16px 46px rgba(20, 46, 84, 0.12);
+  box-shadow: 0 16px 46px rgba(43, 45, 110, 0.14);
 }
 
-.auth-brand {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #387ed1;
-  letter-spacing: 0.02em;
-}
-
-.auth-brand span {
-  color: #f27a3e;
+.auth-logo {
+  width: 175px;
+  height: auto;
+  display: block;
 }
 
 .auth-card h1 {
   font-size: 1.5rem;
-  margin: 24px 0 8px;
+  color: #2B2D6E;
+  margin: 22px 0 8px;
 }
 
 .auth-card > p {
@@ -77,18 +128,24 @@ body {
   font: inherit;
 }
 
+.auth-card input:focus {
+  outline: 2px solid rgba(43, 45, 110, 0.25);
+  border-color: #2B2D6E;
+}
+
 .auth-card button {
   border: 0;
   border-radius: 6px;
-  background: #387ed1;
+  background: #2B2D6E;
   color: #fff;
   padding: 12px;
   font: inherit;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .auth-card button:hover:not(:disabled) {
-  background: #2f6db8;
+  background: #212358;
 }
 
 .auth-card button:disabled {
@@ -106,24 +163,25 @@ body {
 
 .auth-card .auth-switch {
   background: transparent;
-  color: #387ed1;
+  color: #2B2D6E;
   padding: 0;
   font-size: 0.9rem;
 }
 
 .auth-card .auth-switch:hover:not(:disabled) {
   background: transparent;
+  color: #D7265E;
   text-decoration: underline;
 }
 
 .auth-back-link {
-  color: #6b7280;
+  color: #4b5563;
   font-size: 0.86rem;
   text-decoration: none;
 }
 
 .auth-back-link:hover {
-  color: #387ed1;
+  color: #D7265E;
   text-decoration: underline;
 }
 
@@ -140,7 +198,7 @@ body {
   display: flex;
   align-items: center;
   background: #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 4px rgba(43, 45, 110, 0.08);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -169,7 +227,7 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: #4b5563;
+  color: #2B2D6E;
   white-space: nowrap;
 }
 
@@ -177,7 +235,7 @@ body {
   margin: 0;
   font-size: 0.78rem;
   font-weight: 500;
-  color: #df4949;
+  color: #D7265E;
 }
 
 .percent {
@@ -203,7 +261,7 @@ body {
 }
 
 .brand-logo {
-  width: 120px;
+  width: 130px;
   height: auto;
   display: block;
 }
@@ -237,11 +295,11 @@ body {
 
 .menu:hover,
 .menu.selected {
-  color: #f27a3e;
+  color: #D7265E;
 }
 
 .menu.selected {
-  border-bottom-color: #f27a3e;
+  border-bottom-color: #D7265E;
   font-weight: 500;
 }
 
@@ -271,7 +329,7 @@ body {
 }
 
 .profile:hover {
-  background: #f3f4f6;
+  background: #EAF4FF;
 }
 
 .profile .avatar {
@@ -279,12 +337,13 @@ body {
   height: 30px;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #7c3aed;
+  color: #2B2D6E;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f3e8ff;
+  background: #EAF4FF;
+  border: 1px solid #cfe2f7;
 }
 
 .profile .username {
@@ -332,7 +391,7 @@ body {
   border: 1px solid #e5e7eb;
   border-radius: 6px;
   background: #fff;
-  color: #c23b22;
+  color: #D7265E;
   padding: 8px 12px;
   font: inherit;
   font-size: 0.84rem;
@@ -341,7 +400,7 @@ body {
 }
 
 .logout:hover {
-  background: #fef2f2;
+  background: #fdf2f6;
 }
 
 /* Main dashboard layout */
@@ -365,14 +424,14 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   padding: 14px 16px 8px;
-  color: #1f2937;
+  color: #2B2D6E;
 }
 
 .watchlist-heading small {
   display: block;
   font-weight: 400;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #0F8B8D;
   margin-top: 2px;
 }
 
@@ -393,7 +452,7 @@ body {
 
 .search:focus {
   outline: none;
-  background: #f9fafb;
+  background: #EAF4FF;
 }
 
 .counts {
@@ -420,7 +479,7 @@ body {
 
 .watchlist-item:hover,
 .watchlist-item:focus-within {
-  background: #f8fafc;
+  background: #EAF4FF;
 }
 
 .item {
@@ -471,8 +530,8 @@ body {
   font-size: 0.76rem;
   font-weight: 500;
   cursor: pointer;
-  border: 1px solid #387ed1;
-  background: #387ed1;
+  border: 1px solid #2B2D6E;
+  background: #2B2D6E;
   color: #fff;
   opacity: 0;
   transition: opacity 0.15s ease, background 0.15s ease;
@@ -484,13 +543,18 @@ body {
 }
 
 .trade-btn:hover {
-  background: #2f6db8;
+  background: #212358;
 }
 
 .empty-watchlist {
   padding: 20px 16px;
   color: #6b7280;
   font-size: 0.86rem;
+  margin: 0;
+  text-align: center;
+}
+
+.empty-watchlist p {
   margin: 0;
 }
 
@@ -503,8 +567,8 @@ body {
 
 .username-header h6 {
   font-size: 1.4rem;
-  font-weight: 500;
-  color: #1f2937;
+  font-weight: 600;
+  color: #2B2D6E;
   margin: 0 0 6px;
 }
 
@@ -517,8 +581,8 @@ body {
 
 .title {
   font-size: 1.2rem;
-  font-weight: 500;
-  color: #1f2937;
+  font-weight: 600;
+  color: #2B2D6E;
   margin: 0 0 14px;
 }
 
@@ -534,6 +598,11 @@ body {
   padding: 16px 0;
 }
 
+.status-success {
+  color: #0F8B8D;
+  font-weight: 600;
+}
+
 /* Summary cards & grids */
 .summary-cards {
   display: grid;
@@ -543,15 +612,15 @@ body {
 }
 
 .summary-cards > div {
-  border: 1px solid #e5e9ef;
+  border: 1px solid #d5e5f7;
   padding: 18px;
   border-radius: 8px;
-  background: #fff;
+  background: #EAF4FF;
 }
 
 .summary-cards small {
   display: block;
-  color: #6b7280;
+  color: #4b5563;
   margin-bottom: 8px;
   font-size: 0.8rem;
 }
@@ -598,15 +667,16 @@ body {
 }
 
 .portfolio-empty {
-  border: 1px dashed #b8cce4;
+  border: 1px dashed #9fb5d9;
   border-radius: 8px;
   padding: 40px 24px;
   text-align: center;
-  background: #f8fbff;
+  background: #EAF4FF;
 }
 
 .portfolio-empty h2 {
   font-size: 1.2rem;
+  color: #2B2D6E;
   margin: 0 0 8px;
 }
 
@@ -619,7 +689,7 @@ body {
 .btn {
   display: inline-block;
   text-decoration: none;
-  background: #387ed1;
+  background: #2B2D6E;
   padding: 9px 18px;
   border-radius: 4px;
   color: #fff;
@@ -628,7 +698,7 @@ body {
 }
 
 .btn:hover {
-  background: #2f6db8;
+  background: #212358;
 }
 
 /* Filters & tables */
@@ -672,10 +742,10 @@ body {
 .order-table th {
   text-align: right;
   padding: 12px 14px;
-  color: #6b7280;
-  font-weight: 500;
+  color: #4b5563;
+  font-weight: 600;
   font-size: 0.78rem;
-  background: #f9fafb;
+  background: #EAF4FF;
   white-space: nowrap;
 }
 
@@ -702,7 +772,8 @@ body {
 
 .holdings-summary .col {
   flex: 1 1 160px;
-  border: 1px solid #eef0f2;
+  border: 1px solid #d5e5f7;
+  background: #EAF4FF;
   border-radius: 8px;
   padding: 16px;
 }
@@ -711,13 +782,13 @@ body {
   font-size: 1.35rem;
   font-weight: 500;
   margin: 0 0 4px;
-  color: #1f2937;
+  color: #2B2D6E;
 }
 
 .holdings-summary .col p {
   margin: 0;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: #4b5563;
 }
 
 .apps-grid {
@@ -728,7 +799,7 @@ body {
   margin-top: 8px;
 }
 
-/* Status colors */
+/* Status colors: keep green/red for profit/loss */
 .profit,
 .up,
 .order-table td.profit,
@@ -833,6 +904,6 @@ body {
   }
 
   .brand-logo {
-    width: 100px;
+    width: 105px;
   }
 }

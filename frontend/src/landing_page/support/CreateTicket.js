@@ -7,9 +7,9 @@ const categories = [
     title: "Account Opening",
     icon: "＋",
     items: [
-      { label: "Create a KitePaper account", href: SIGNUP_URL },
+      { label: "Create a PatangLab account", href: SIGNUP_URL },
       { label: "Starting virtual balance (₹1,00,000)", href: SIGNUP_URL },
-      { label: "Log in to KitePaper", href: LOGIN_URL },
+      { label: "Log in to PatangLab", href: LOGIN_URL },
     ],
   },
   {
@@ -43,9 +43,9 @@ const categories = [
     title: "Platforms & Pricing",
     icon: "◈",
     items: [
-      { label: "KitePaper overview", to: "/product" },
+      { label: "PatangLab overview", to: "/product" },
       { label: "Brokerage & charge schedule", to: "/pricing" },
-      { label: "About KitePaper", to: "/about" },
+      { label: "About PatangLab", to: "/about" },
     ],
   },
   {

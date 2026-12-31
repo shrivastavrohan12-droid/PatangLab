@@ -24,9 +24,9 @@ function Navbar() {
           onClick={() => setMenuOpen(false)}
         >
           <img
-            src="/media/images/logo.svg"
+            src="/logo.svg"
             className="brand-logo"
-            alt="KitePaper home"
+            alt="PatangLab home"
           />
         </NavLink>
         <button

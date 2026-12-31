@@ -4,16 +4,11 @@ import { SIGNUP_URL } from "../../config";
 function Hero() {
   return (
     <section className="container hero-section text-center">
-      <div className="hero-art" aria-hidden="true">
-        <span>↗</span>
-        <div className="hero-chart">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
-      </div>
+      <img
+        src="/hero.svg"
+        alt="PatangLab kites rising above a price chart"
+        className="hero-illustration"
+      />
       <h1>Invest in everything</h1>
       <p className="lead">
         Online platform to invest in stocks, derivatives, mutual funds, and more

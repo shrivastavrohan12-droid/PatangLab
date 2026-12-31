@@ -34,7 +34,7 @@ function renderRoute(initialEntry = "/") {
   );
 }
 
-describe("KitePaper frontend", () => {
+describe("PatangLab frontend", () => {
   test("points signup and login links to dashboard auth modes", () => {
     renderRoute("/");
     const nav = screen.getByRole("navigation");
@@ -63,12 +63,12 @@ describe("KitePaper frontend", () => {
 
     fireEvent.click(within(nav).getByRole("link", { name: /^about$/i }));
     expect(
-      screen.getByRole("heading", { name: /kitepaper team/i })
+      screen.getByRole("heading", { name: /patanglab team/i })
     ).toBeInTheDocument();
 
     fireEvent.click(within(nav).getByRole("link", { name: /^products$/i }));
     expect(
-      screen.getByRole("heading", { name: /^kitepaper$/i })
+      screen.getByRole("heading", { name: /^patanglab$/i })
     ).toBeInTheDocument();
 
     fireEvent.click(within(nav).getByRole("link", { name: /^pricing$/i }));

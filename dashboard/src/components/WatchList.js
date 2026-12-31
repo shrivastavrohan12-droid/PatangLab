@@ -52,7 +52,10 @@ const WatchList = () => {
       </div>
 
       {loading ? (
-        <p className="empty-watchlist">Loading stocks…</p>
+        <div className="loading-state">
+          <img src="/spool.svg" alt="" className="loading-spool" />
+          <p>Loading stocks…</p>
+        </div>
       ) : error ? (
         <p className="empty-watchlist" role="alert">
           {error}
@@ -64,7 +67,10 @@ const WatchList = () => {
           ))}
         </ul>
       ) : (
-        <p className="empty-watchlist">No matching stocks.</p>
+        <div className="empty-watchlist">
+          <img src="/empty-state.svg" alt="" className="empty-illustration-sm" />
+          <p>No matching stocks.</p>
+        </div>
       )}
     </aside>
   );

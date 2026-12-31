@@ -23,7 +23,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px 20px;
-  background: #387ed1;
+  background: #2B2D6E;
   color: #fff;
 }
 
@@ -135,12 +135,12 @@
 }
 
 .btn-blue {
-  background: #387ed1;
+  background: #2B2D6E;
   color: #fff;
 }
 
 .btn-blue:hover:not(:disabled) {
-  background: #2f6db8;
+  background: #212358;
 }
 
 .btn-red {

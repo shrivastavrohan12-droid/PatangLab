@@ -1,8 +1,15 @@
 {
-  "short_name": "KitePaper",
-  "name": "KitePaper — Paper Trading",
+  "short_name": "PatangLab",
+  "name": "PatangLab — Paper Trading",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#387ed1",
-  "background_color": "#ffffff"
+  "theme_color": "#2B2D6E",
+  "background_color": "#EAF4FF"
 }

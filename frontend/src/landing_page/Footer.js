@@ -4,18 +4,18 @@ import { LOGIN_URL, SIGNUP_URL } from "../config";
 
 function Footer() {
   return (
-    <footer style={{ backgroundColor: "rgb(250, 250, 250)" }}>
+    <footer className="footer-surface">
       <div className="container border-top mt-5 py-5">
         <div className="row g-4">
           <div className="col-12 col-md-3">
             <img
-              src="/media/images/logo.svg"
-              style={{ width: "150px" }}
-              alt="KitePaper"
+              src="/logo.svg"
+              style={{ width: "155px" }}
+              alt="PatangLab"
               className="mb-3"
             />
             <p className="text-muted small mb-0">
-              &copy; 2010 - {new Date().getFullYear()}, KitePaper. All rights
+              &copy; 2010 - {new Date().getFullYear()}, PatangLab. All rights
               reserved.
             </p>
           </div>
@@ -64,7 +64,7 @@ function Footer() {
         </div>
         <div className="mt-5 text-muted small">
           <p>
-            KitePaper is an educational paper-trading application using
+            PatangLab is an educational paper-trading application using
             simulated local prices and virtual funds. No real securities orders
             or money transfers are executed.
           </p>

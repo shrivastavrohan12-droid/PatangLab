@@ -7,7 +7,14 @@ function Hero({ searchQuery, onSearchChange }) {
     <section className="container-fluid" id="supportHero">
       <div className="container">
         <div id="supportWrapper">
-          <h4 className="mb-0">KitePaper Support Portal</h4>
+          <div className="d-flex align-items-center gap-3 flex-wrap">
+            <img
+              src="/logo-light.svg"
+              alt="PatangLab"
+              style={{ width: "145px", height: "auto" }}
+            />
+            <h4 className="mb-0">Support Portal</h4>
+          </div>
           <a href="#topics">Browse topics</a>
         </div>
         <div className="row g-4 align-items-start">

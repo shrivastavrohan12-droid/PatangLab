@@ -12,7 +12,7 @@ const Apps = () => {
       <div className="summary-cards apps-grid">
         <div>
           <small>Active workspace</small>
-          <strong>KitePaper</strong>
+          <strong>PatangLab</strong>
           <p className="simulated-note">
             Simulated equities watchlist, orders, holdings, positions, and funds
             ledger.

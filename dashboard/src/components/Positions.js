@@ -27,7 +27,14 @@ const Positions = () => {
     };
   }, [portfolioVersion]);
 
-  if (loading) return <p className="status-message">Loading positions…</p>;
+  if (loading) {
+    return (
+      <div className="loading-state">
+        <img src="/spool.svg" alt="" className="loading-spool" />
+        <p>Loading positions…</p>
+      </div>
+    );
+  }
   if (error) {
     return (
       <p className="status-message" role="alert">
@@ -76,6 +83,7 @@ const Positions = () => {
         </div>
       ) : (
         <div className="portfolio-empty">
+          <img src="/empty-state.svg" alt="" className="empty-illustration" />
           <h2>No positions yet.</h2>
           <p>Your executed paper trades will appear here.</p>
         </div>

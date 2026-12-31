@@ -37,8 +37,8 @@ const Menu = ({ user }) => {
 
   return (
     <div className="menu-container">
-      <NavLink to="/" className="brand-link" aria-label="KitePaper home">
-        <img src="/logo.svg" className="brand-logo" alt="KitePaper" />
+      <NavLink to="/" className="brand-link" aria-label="PatangLab home">
+        <img src="/logo.svg" className="brand-logo" alt="PatangLab" />
       </NavLink>
       <nav className="menus" aria-label="Dashboard navigation">
         <ul>

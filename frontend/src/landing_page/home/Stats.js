@@ -10,7 +10,7 @@ function Stats() {
           <h2 className="fs-2 mb-4">Trust with confidence</h2>
           <h3 className="fs-5">Customer-first always</h3>
           <p className="text-muted">
-            KitePaper puts clarity first with a ₹1,00,000 virtual starting
+            PatangLab puts clarity first with a ₹1,00,000 virtual starting
             balance and transparent portfolio tracking.
           </p>
           <h3 className="fs-5">No spam or gimmicks</h3>
@@ -19,7 +19,7 @@ function Stats() {
             notifications. Clean tools that you use at your pace, the way you
             like.
           </p>
-          <h3 className="fs-5">The KitePaper universe</h3>
+          <h3 className="fs-5">The PatangLab universe</h3>
           <p className="text-muted">
             Not just a trading screen, but a connected ecosystem covering market
             watch, orders, holdings, positions, and virtual funds.
@@ -32,16 +32,16 @@ function Stats() {
         </div>
         <div className="col-12 col-lg-6 text-center">
           <img
-            src="/media/images/illustration.svg"
-            alt="KitePaper ecosystem"
-            style={{ width: "90%" }}
+            src="/learn.svg"
+            alt="PatangLab trading ecosystem"
+            className="feature-illustration"
           />
           <div className="d-flex flex-wrap justify-content-center gap-4 mt-4">
             <Link to="/product" style={{ textDecoration: "none" }}>
               Explore our products &rarr;
             </Link>
             <a href={LOGIN_URL} style={{ textDecoration: "none" }}>
-              Try KitePaper demo &rarr;
+              Try PatangLab demo &rarr;
             </a>
           </div>
         </div>

@@ -33,7 +33,14 @@ const Funds = () => {
       </p>
     );
   }
-  if (!data) return <p className="status-message">Loading funds…</p>;
+  if (!data) {
+    return (
+      <div className="loading-state">
+        <img src="/spool.svg" alt="" className="loading-spool" />
+        <p>Loading funds…</p>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -92,6 +99,7 @@ const Funds = () => {
         </div>
       ) : (
         <div className="portfolio-empty">
+          <img src="/empty-state.svg" alt="" className="empty-illustration" />
           <h2>No ledger entries yet.</h2>
           <p>Your virtual balance changes will be recorded here.</p>
         </div>

@@ -15,7 +15,7 @@ function Awards() {
           <h2 className="fs-1 mb-3">Built for modern retail trading</h2>
           <p className="mb-4">
             Practice equity investing and simulated order execution across
-            multiple market instruments with KitePaper:
+            multiple market instruments with PatangLab:
           </p>
           <div className="row">
             <div className="col-6">

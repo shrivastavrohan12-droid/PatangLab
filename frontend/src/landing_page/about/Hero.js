@@ -8,7 +8,7 @@ function Hero() {
           <h1 className="fs-2 text-center">
             We pioneered transparent, zero-friction paper trading
             <br className="d-none d-md-inline" /> Now, practice markets with
-            KitePaper technology.
+            PatangLab technology.
           </h1>
         </div>
       </div>
@@ -19,7 +19,7 @@ function Hero() {
       >
         <div className="col-12 col-md-6 px-3 px-md-5">
           <p>
-            KitePaper was built with the goal of removing the barriers that new
+            PatangLab was built with the goal of removing the barriers that new
             traders and investors face when learning how equity markets, orders,
             and portfolios work.
           </p>
@@ -31,7 +31,7 @@ function Hero() {
         </div>
         <div className="col-12 col-md-6 px-3 px-md-5">
           <p>
-            In addition, KitePaper connects educational market resources with a
+            In addition, PatangLab connects educational market resources with a
             clean web trading workspace covering watchlist, holdings, positions,
             and a full funds ledger.
           </p>

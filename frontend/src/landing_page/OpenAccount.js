@@ -6,7 +6,7 @@ function OpenAccount() {
     <div className="container py-5 px-3 px-md-5 mb-4">
       <div className="row text-center justify-content-center">
         <div className="col-12 col-md-8">
-          <h2 className="mt-2 fs-1">Open a KitePaper account</h2>
+          <h2 className="mt-2 fs-1">Open a PatangLab account</h2>
           <p className="text-muted mt-3">
             Modern platforms and apps, ₹0 investments, and flat ₹20 intraday
             and F&amp;O trades.

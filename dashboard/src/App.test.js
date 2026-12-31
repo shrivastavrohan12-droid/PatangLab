@@ -83,7 +83,7 @@ beforeEach(() => {
   api.post.mockResolvedValue({ data: { _id: "ord2" } });
 });
 
-describe("KitePaper dashboard app", () => {
+describe("PatangLab dashboard app", () => {
   test("opens auth screen in login mode by default with Back to website link", () => {
     render(
       <AuthContext.Provider

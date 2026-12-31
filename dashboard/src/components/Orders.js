@@ -68,7 +68,10 @@ const Orders = () => {
       </div>
 
       {loading ? (
-        <p className="status-message">Loading orders…</p>
+        <div className="loading-state">
+          <img src="/spool.svg" alt="" className="loading-spool" />
+          <p>Loading orders…</p>
+        </div>
       ) : orders.length ? (
         <div className="order-table">
           <table>
@@ -96,7 +99,13 @@ const Orders = () => {
                   <td>{order.qty}</td>
                   <td>₹{order.price.toFixed(2)}</td>
                   <td>₹{order.total.toFixed(2)}</td>
-                  <td>{order.status}</td>
+                  <td
+                    className={
+                      order.status === "EXECUTED" ? "status-success" : ""
+                    }
+                  >
+                    {order.status}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -104,6 +113,7 @@ const Orders = () => {
         </div>
       ) : (
         <div className="portfolio-empty">
+          <img src="/empty-state.svg" alt="" className="empty-illustration" />
           <h2>No matching orders.</h2>
           <p>Use Market watch to execute a paper trade.</p>
           <Link to="/" className="btn">

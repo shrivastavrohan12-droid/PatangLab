@@ -8,7 +8,7 @@ function Signup() {
 
   return (
     <main className="container py-5 text-center">
-      <h1 className="fs-3 mb-2">Redirecting to KitePaper Sign up…</h1>
+      <h1 className="fs-3 mb-2">Redirecting to PatangLab Sign up…</h1>
       <p className="text-muted mb-3">
         If you are not redirected automatically, continue below.
       </p>

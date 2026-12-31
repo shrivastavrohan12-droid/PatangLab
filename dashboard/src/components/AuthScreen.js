@@ -38,9 +38,7 @@ const AuthScreen = () => {
   return (
     <main className="auth-shell">
       <section className="auth-card">
-        <div className="auth-brand">
-          Kite<span>Paper</span>
-        </div>
+        <img src="/logo.svg" alt="PatangLab" className="auth-logo" />
         <h1>
           {mode === "login"
             ? "Welcome back"
